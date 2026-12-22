@@ -1,7 +1,9 @@
-# Echo Погода
+# Echo Weather
 
-Погодное приложение для Android в стиле «жидкого стекла»: светлая и тёмная стеклянные темы, живое
-анимированное небо, виджет на главный экран и аккуратная работа в фоне с минимальным расходом батареи.
+English | [Русский](README.ru.md)
+
+A weather app for Android in a "liquid glass" style: light and dark glass themes, a living animated sky,
+a home screen widget, and careful background work that uses very little battery.
 
 <p>
   <img src="docs/screenshot-en.png" width="240" alt="English" />
@@ -9,65 +11,65 @@
   <img src="docs/screenshot-uz.png" width="240" alt="Oʻzbekcha" />
 </p>
 
-## Что умеет
+## Features
 
-- **Погода там, где вы находитесь.** Геопозиция определяется один раз за запуск (`BALANCED_POWER`,
-  без постоянного GPS), название места берётся из системного геокодера. За пределами поддерживаемого
-  региона показывается Ташкент с подсказкой. Можно выбрать любой из 24 городов вручную.
-- **Прогноз на 7 дней** с диапазоном температур и почасовым прогнозом на 24 часа (с восходом и закатом).
-- **Вероятности для каждого часа и дня:** дождь, снег, солнце. Вероятность осадков делится на дождь
-  и снег по прогнозируемому количеству осадков (или по температуре); «солнце» — это доля чистого неба
-  по часам и доля солнечных часов в световом дне по дням.
-- **Подробности дня** (нажмите на день): график температуры с вероятностью осадков, таблица по часам,
-  ветер и порывы, УФ, осадки, восход и закат.
-- **Плитки:** ощущаемая температура, УФ-индекс, ветер (компас), восход/закат, осадки, влажность
-  и точка росы, видимость, давление (мм рт. ст.), качество воздуха (US AQI, PM2.5, PM10).
-- **Три языка:** английский, русский и узбекский (латиница). Язык выбирается в настройках, вариант
-  «Системный» следует за языком телефона. Названия городов тоже переводятся; поиск города понимает
-  все три написания (Toshkent, Tashkent, Ташкент).
-- **Темы:** «Авто», «Светлое стекло» и «Тёмное стекло». Небо меняется в зависимости от погоды и времени
-  суток: дождь, снег, грозовые вспышки, звёзды. Анимированные иконки, плавное появление карточек,
-  сворачивающаяся шапка и «пружинящие» нажатия.
-- **Виджет** (Jetpack Glance) в трёх размерах: 2×2 — сейчас; 4×2 — плюс 5 часов; 4×4 — плюс 5 дней.
-  Стеклянный фон сам следует за светлой или тёмной темой системы.
+- **Weather where you are.** Your location is determined once per launch (`BALANCED_POWER`, no constant GPS),
+  and the place name comes from the system geocoder. Outside the supported region the app shows Tashkent
+  with a hint. You can also pick any of 24 cities by hand.
+- **7-day forecast** with temperature ranges, and an hourly forecast for 24 hours (with sunrise and sunset).
+- **Chances for every hour and day:** rain, snow, sun. The chance of precipitation is split into rain and snow
+  by the forecast amounts (or by temperature). "Sun" is the share of clear sky for an hour, and the share of
+  sunny hours in the daylight for a day.
+- **Day details** (tap a day): a temperature chart with the chance of precipitation, an hourly table,
+  wind and gusts, UV, precipitation, sunrise and sunset.
+- **Tiles:** feels-like temperature, UV index, wind (compass), sunrise/sunset, precipitation, humidity
+  and dew point, visibility, pressure (mmHg), air quality (US AQI, PM2.5, PM10).
+- **Three languages:** English, Russian and Uzbek (Latin script). You choose the language in the settings, and
+  the system option follows the phone's language. City names are translated too, and city search
+  understands all three spellings (Toshkent, Tashkent, Ташкент).
+- **Themes:** automatic, "Light glass" and "Dark glass". The sky changes with the weather and time of day:
+  rain, snow, lightning, stars. Animated icons, cards that fade in smoothly, a collapsing header
+  and springy taps.
+- **Widget** (Jetpack Glance) in three sizes: 2×2 shows the current weather, 4×2 adds 5 hours, 4×4 adds 5 days.
+  Its glass background follows the light or dark system theme.
 
-## Экономия энергии
+## Saving battery
 
-| Что | Как |
+| What | How |
 |---|---|
-| Фоновое обновление | WorkManager раз в 30 мин, 1 ч или 3 ч (по умолчанию 1 ч). Запускается только при наличии сети и не при низком заряде. Задачи объединяются с другими через JobScheduler. |
-| Геопозиция | В приложении: свежая точка из кэша (до 10 мин) или одна точка с приоритетом `BALANCED_POWER`. В фоне используется только кэш системы, GPS не включается. |
-| Сеть | Один запрос прогноза (~30 КБ, gzip) и параллельно один запрос качества воздуха. Ответ кешируется на диск, поэтому приложение и виджет открываются мгновенно и работают без сети. |
-| Виджет | Не обновляется сам (`updatePeriodMillis=0`), только отображает кеш. Обновление присылает фоновая задача. |
-| Анимации | Перерисовывается только слой отрисовки, без лишней рекомпозиции. Когда экран не виден, анимации останавливаются. Их можно отключить в настройках. |
-| Размер | Release APK ≈ 2,4 МБ (R8 + сжатие ресурсов). |
+| Background refresh | WorkManager every 30 min, 1 h or 3 h (1 h by default). Runs only with a network connection and when the battery is not low. Jobs are batched with others through JobScheduler. |
+| Location | In the app: a recent cached point (up to 10 min old) or a single fix with `BALANCED_POWER` priority. In the background only the system cache is used, and GPS is not turned on. |
+| Network | One forecast request (~30 KB, gzip) and one air quality request in parallel. The response is cached on disk, so the app and the widget open instantly and work offline. |
+| Widget | Does not refresh by itself (`updatePeriodMillis=0`), it only displays the cache. Updates come from the background job. |
+| Animations | Only the draw layer is redrawn, with no extra recomposition. Animations stop when the screen is not visible, and you can turn them off in the settings. |
+| Size | Release APK ≈ 2.4 MB (R8 + resource shrinking). |
 
-## Данные
+## Data
 
-[Open-Meteo](https://open-meteo.com) — бесплатно и без ключа API. Режим `best_match` выбирает самую
-точную для точки модель из ECMWF, DWD ICON и NOAA GFS. Скорость ветра в м/с, часовой пояс — по месту
-прогноза.
+[Open-Meteo](https://open-meteo.com), free and without an API key. The `best_match` mode picks the most accurate
+model for the location from ECMWF, DWD ICON and NOAA GFS. Wind speed is in m/s, and the time zone is that of
+the forecast location.
 
-<img src="docs/icons.png" width="200" alt="Иконки погоды" />
+<img src="docs/icons.png" width="200" alt="Weather icons" />
 
-## Сборка
+## Building
 
-Требуются JDK 17+ и Android SDK (platform 36).
+You need JDK 17+ and the Android SDK (platform 36).
 
 ```bash
 ./gradlew assembleRelease      # app/build/outputs/apk/release/app-release.apk
-./gradlew testDebugUnitTest    # разбор реального ответа API, вероятности, названия городов
+./gradlew testDebugUnitTest    # parsing a real API response, chances, city names
 ```
 
-Release-сборка пока подписана debug-ключом, чтобы APK можно было сразу установить. Перед публикацией
-в Google Play добавьте собственный `signingConfig`.
+The release build is currently signed with the debug key so that the APK can be installed right away. Before
+publishing to Google Play, add your own `signingConfig`.
 
-## Структура
+## Project layout
 
 ```
 app/src/main/java/uz/echo/weather/
-├── data/     Open-Meteo клиент, модели, кеш, города, геопозиция, настройки (DataStore)
-├── work/     WeatherSyncWorker — фоновое обновление
-├── widget/   Glance-виджет
-└── ui/       Compose: экран, карточки, лист дня, выбор города, настройки, стеклянная тема, анимации
+├── data/     Open-Meteo client, models, cache, cities, location, settings (DataStore)
+├── work/     WeatherSyncWorker: background refresh
+├── widget/   Glance widget
+└── ui/       Compose: screen, cards, day sheet, city picker, settings, glass theme, animations
 ```
