@@ -1,17 +1,44 @@
+<div align="center">
+
+<img src="docs/logo.png" alt="Echo Weather" width="128" />
+
 # Echo Weather
 
 English | [Русский](README.ru.md)
 
-A weather app for Android in a "liquid glass" style: light and dark glass themes, a living animated sky,
-a home screen widget, and careful background work that uses very little battery.
+**A weather app for Android in a “liquid glass” style.**<br>
+A living animated sky, a home screen widget<br>
+and very little battery use.
 
-<p>
-  <img src="docs/screenshot-en.png" width="240" alt="English" />
-  <img src="docs/screenshot-ru.png" width="240" alt="Русский" />
-  <img src="docs/screenshot-uz.png" width="240" alt="Oʻzbekcha" />
-</p>
+<a href="https://github.com/TomiRoba/Echo-Weather/releases/latest"><img alt="Get Echo Weather for Android" height="56" src="docs/buttons/android.svg"></a>
+<a href="https://t.me/TomiRoba"><img alt="Write on Telegram" height="56" src="docs/buttons/telegram.svg"></a>
 
-## Features
+[![release](https://img.shields.io/github/v/release/TomiRoba/Echo-Weather?style=flat&labelColor=1c1c1f&color=8cc8ff&label=release&logo=github&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/TomiRoba/Echo-Weather/total?style=flat&labelColor=1c1c1f&color=8cc8ff&label=downloads&logo=icloud&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather/releases)
+[![platform](https://img.shields.io/badge/platform-Android-8cc8ff?style=flat&labelColor=1c1c1f&logo=android&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather/releases/latest)
+[![Kotlin](https://img.shields.io/badge/language-Kotlin-8cc8ff?style=flat&labelColor=1c1c1f&logo=kotlin&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather)
+
+---
+
+![The week, air quality and wind, and the app in Uzbek](docs/cards.webp)
+
+</div>
+
+## ✨ Features
+
+- 📍 **Weather where you are**, or in any of 24 cities.
+- 📅 **7-day forecast** and an hourly one for 24 hours.
+- 🌧️ **Chances of rain, snow and sun** for every hour and day.
+- 📈 **Day details**: a chart, an hourly table, wind, UV, sunrise and sunset.
+- 🌬️ **Tiles**: air quality, wind, humidity, visibility, pressure.
+- 🌌 **A living sky**: rain, snow, lightning and stars.
+- 🧊 Light glass and dark glass.
+- 📱 **A widget** in three sizes.
+- 🔋 Careful with the battery, and opens without a connection.
+- 🌍 English, Russian and Uzbek.
+
+<details>
+<summary><b>Every feature in detail</b></summary>
 
 - **Weather where you are.** Your location is determined once per launch (`BALANCED_POWER`, no constant GPS),
   and the place name comes from the system geocoder. Outside the supported region the app shows Tashkent
@@ -33,7 +60,20 @@ a home screen widget, and careful background work that uses very little battery.
 - **Widget** (Jetpack Glance) in three sizes: 2×2 shows the current weather, 4×2 adds 5 hours, 4×4 adds 5 days.
   Its glass background follows the light or dark system theme.
 
-## Saving battery
+</details>
+
+<details>
+<summary><b>The whole screen in three languages</b></summary>
+
+<p>
+  <img src="docs/screenshot-en.png" width="240" alt="English" />
+  <img src="docs/screenshot-ru.png" width="240" alt="Русский" />
+  <img src="docs/screenshot-uz.png" width="240" alt="Oʻzbekcha" />
+</p>
+
+</details>
+
+## 🔋 Saving battery
 
 | What | How |
 |---|---|
@@ -44,7 +84,7 @@ a home screen widget, and careful background work that uses very little battery.
 | Animations | Only the draw layer is redrawn, with no extra recomposition. Animations stop when the screen is not visible, and you can turn them off in the settings. |
 | Size | Release APK ≈ 2.4 MB (R8 + resource shrinking). |
 
-## Data
+## ☁️ Data
 
 [Open-Meteo](https://open-meteo.com), free and without an API key. The `best_match` mode picks the most accurate
 model for the location from ECMWF, DWD ICON and NOAA GFS. Wind speed is in m/s, and the time zone is that of
@@ -52,7 +92,8 @@ the forecast location.
 
 <img src="docs/icons.png" width="200" alt="Weather icons" />
 
-## Building
+<details>
+<summary><b>Build it yourself</b></summary>
 
 You need JDK 17+ and the Android SDK (platform 36).
 
@@ -64,7 +105,10 @@ You need JDK 17+ and the Android SDK (platform 36).
 The release build is currently signed with the debug key so that the APK can be installed right away. Before
 publishing to Google Play, add your own `signingConfig`.
 
-## Project layout
+</details>
+
+<details>
+<summary><b>Project layout</b></summary>
 
 ```
 app/src/main/java/uz/echo/weather/
@@ -73,3 +117,5 @@ app/src/main/java/uz/echo/weather/
 ├── widget/   Glance widget
 └── ui/       Compose: screen, cards, day sheet, city picker, settings, glass theme, animations
 ```
+
+</details>

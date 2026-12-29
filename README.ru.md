@@ -1,17 +1,44 @@
+<div align="center">
+
+<img src="docs/logo.png" alt="Echo Погода" width="128" />
+
 # Echo Погода
 
 [English](README.md) | Русский
 
-Погодное приложение для Android в стиле «жидкого стекла»: светлая и тёмная стеклянные темы, живое
-анимированное небо, виджет на главный экран и аккуратная работа в фоне с минимальным расходом батареи.
+**Погода для Android в стиле «жидкого стекла».**<br>
+Живое анимированное небо, виджет на главный экран<br>
+и почти незаметный расход батареи.
 
-<p>
-  <img src="docs/screenshot-en.png" width="240" alt="English" />
-  <img src="docs/screenshot-ru.png" width="240" alt="Русский" />
-  <img src="docs/screenshot-uz.png" width="240" alt="Oʻzbekcha" />
-</p>
+<a href="https://github.com/TomiRoba/Echo-Weather/releases/latest"><img alt="Скачать для Android" height="56" src="docs/buttons/android-ru.svg"></a>
+<a href="https://t.me/TomiRoba"><img alt="Написать в Telegram" height="56" src="docs/buttons/telegram-ru.svg"></a>
 
-## Что умеет
+[![версия](https://img.shields.io/github/v/release/TomiRoba/Echo-Weather?style=flat&labelColor=1c1c1f&color=8cc8ff&label=%D0%B2%D0%B5%D1%80%D1%81%D0%B8%D1%8F&logo=github&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather/releases/latest)
+[![загрузки](https://img.shields.io/github/downloads/TomiRoba/Echo-Weather/total?style=flat&labelColor=1c1c1f&color=8cc8ff&label=%D0%B7%D0%B0%D0%B3%D1%80%D1%83%D0%B7%D0%BA%D0%B8&logo=icloud&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather/releases)
+[![платформа](https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D0%B0-Android-8cc8ff?style=flat&labelColor=1c1c1f&logo=android&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather/releases/latest)
+[![Kotlin](https://img.shields.io/badge/%D1%8F%D0%B7%D1%8B%D0%BA-Kotlin-8cc8ff?style=flat&labelColor=1c1c1f&logo=kotlin&logoColor=8cc8ff)](https://github.com/TomiRoba/Echo-Weather)
+
+---
+
+![Прогноз на неделю, качество воздуха и ветер, узбекский язык](docs/cards.ru.webp)
+
+</div>
+
+## ✨ Что умеет
+
+- 📍 **Погода там, где вы**, или в любом из 24 городов.
+- 📅 **Прогноз на 7 дней** и почасовой на 24 часа.
+- 🌧️ **Вероятность дождя, снега и солнца** для каждого часа и дня.
+- 📈 **Подробности дня**: график, таблица по часам, ветер, УФ, восход и закат.
+- 🌬️ **Плитки**: качество воздуха, ветер, влажность, видимость, давление.
+- 🌌 **Живое небо**: дождь, снег, молнии и звёзды.
+- 🧊 Светлое и тёмное стекло.
+- 📱 **Виджет** в трёх размерах.
+- 🔋 Бережёт батарею и открывается без сети.
+- 🌍 Русский, английский и узбекский.
+
+<details>
+<summary><b>Все возможности подробно</b></summary>
 
 - **Погода там, где вы находитесь.** Геопозиция определяется один раз за запуск (`BALANCED_POWER`,
   без постоянного GPS), название места берётся из системного геокодера. За пределами поддерживаемого
@@ -33,7 +60,20 @@
 - **Виджет** (Jetpack Glance) в трёх размерах: 2×2 — сейчас; 4×2 — плюс 5 часов; 4×4 — плюс 5 дней.
   Стеклянный фон сам следует за светлой или тёмной темой системы.
 
-## Экономия энергии
+</details>
+
+<details>
+<summary><b>Экраны целиком</b></summary>
+
+<p>
+  <img src="docs/screenshot-en.png" width="240" alt="English" />
+  <img src="docs/screenshot-ru.png" width="240" alt="Русский" />
+  <img src="docs/screenshot-uz.png" width="240" alt="Oʻzbekcha" />
+</p>
+
+</details>
+
+## 🔋 Экономия энергии
 
 | Что | Как |
 |---|---|
@@ -44,7 +84,7 @@
 | Анимации | Перерисовывается только слой отрисовки, без лишней рекомпозиции. Когда экран не виден, анимации останавливаются. Их можно отключить в настройках. |
 | Размер | Release APK ≈ 2,4 МБ (R8 + сжатие ресурсов). |
 
-## Данные
+## ☁️ Данные
 
 [Open-Meteo](https://open-meteo.com) — бесплатно и без ключа API. Режим `best_match` выбирает самую
 точную для точки модель из ECMWF, DWD ICON и NOAA GFS. Скорость ветра в м/с, часовой пояс — по месту
@@ -52,7 +92,8 @@
 
 <img src="docs/icons.png" width="200" alt="Иконки погоды" />
 
-## Сборка
+<details>
+<summary><b>Сборка</b></summary>
 
 Требуются JDK 17+ и Android SDK (platform 36).
 
@@ -64,7 +105,10 @@
 Release-сборка пока подписана debug-ключом, чтобы APK можно было сразу установить. Перед публикацией
 в Google Play добавьте собственный `signingConfig`.
 
-## Структура
+</details>
+
+<details>
+<summary><b>Структура проекта</b></summary>
 
 ```
 app/src/main/java/uz/echo/weather/
@@ -73,3 +117,5 @@ app/src/main/java/uz/echo/weather/
 ├── widget/   Glance-виджет
 └── ui/       Compose: экран, карточки, лист дня, выбор города, настройки, стеклянная тема, анимации
 ```
+
+</details>
